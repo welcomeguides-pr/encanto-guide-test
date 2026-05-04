@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Encanto · Welcome Guide</title>
+<link rel="stylesheet" href="styles.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<script type="text/babel" src="Header.jsx"></script>
+<script type="text/babel" src="Hero.jsx"></script>
+<script type="text/babel" src="SectionNav.jsx"></script>
+<script type="text/babel" src="WifiCard.jsx"></script>
+<script type="text/babel" src="CheckinCard.jsx"></script>
+<script type="text/babel" src="RulesGrid.jsx"></script>
+<script type="text/babel" src="SectionCard.jsx"></script>
+<script type="text/babel" src="RecommendationItem.jsx"></script>
+<script type="text/babel" src="HostCard.jsx"></script>
+<script type="text/babel" src="EmergencyBlock.jsx"></script>
+<script type="text/babel">
+function App() {
+  const [lang, setLang] = React.useState("es");
+  const [active, setActive] = React.useState("wifi");
+
+  const onSelect = (id) => {
+    setActive(id);
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView ? window.scrollTo({ top: el.offsetTop - 130, behavior: "smooth" }) : null;
+  };
+
+  React.useEffect(() => { window.lucide && window.lucide.createIcons(); }, [lang]);
+
+  const t = lang === "es" ? {
+    pool: { title: "Piscina", meta: "10:00 AM – 10:00 PM", body: "La piscina se utiliza desde las 10am hasta las 10pm. Toallas en el clóset del baño." },
+    beach: { title: "Playa Isla Verde", meta: "5 min caminando", body: "Carolina tiene una de las playas más bonitas del Caribe — arena blanca, agua turquesa, palmas." },
+    parking: { title: "Parking", meta: "Gratis · al frente", body: "Estaciona frente al edificio. Hay espacio suficiente para huéspedes." },
+    transit: { title: "Transporte", meta: "Aeropuerto SJU · 10 min", body: "Uber es lo más fácil — son 20 minutos al Viejo San Juan sin tráfico." },
+    eatHead: "Para comer", eatLead: "Lo que recomendamos en el vecindario.",
+    exploreHead: "Explorar", exploreLead: "Lo mejor para tu estadía."
+  } : {
+    pool: { title: "Pool", meta: "10:00 AM – 10:00 PM", body: "Pool hours are 10am to 10pm. Towels are in the bathroom closet." },
+    beach: { title: "Isla Verde Beach", meta: "5 min walk", body: "Carolina has one of the Caribbean's prettiest beaches — white sand, turquoise water, palms." },
+    parking: { title: "Parking", meta: "Free · out front", body: "Park right in front of the building. Plenty of space for guests." },
+    transit: { title: "Getting around", meta: "SJU airport · 10 min", body: "Uber is easiest — 20 minutes to Old San Juan with no traffic." },
+    eatHead: "Where to eat", eatLead: "What we recommend in the neighborhood.",
+    exploreHead: "Explore", exploreLead: "Highlights for your stay."
+  };
+
+  return (
+    <div className="eg-app encanto-typography">
+      <Header lang={lang} setLang={setLang} />
+      <Hero lang={lang} />
+      <SectionNav lang={lang} active={active} onSelect={onSelect} />
+
+      <div className="eg-content">
+        <WifiCard lang={lang} />
+        <CheckinCard lang={lang} />
+        <RulesGrid lang={lang} />
+
+        <section className="eg-section" id="piscina">
+          <div className="eg-section__head">
+            <div className="eg-eyebrow">{lang === "es" ? "Afuera" : "Outdoors"}</div>
+            <h2 className="eg-h2">{lang === "es" ? "Piscina y playa" : "Pool & beach"}</h2>
+          </div>
+          <div className="eg-grid-2">
+            <SectionCard icon="waves" accent="teal" title={t.pool.title} meta={t.pool.meta}>{t.pool.body}</SectionCard>
+            <SectionCard icon="palmtree" accent="palm" title={t.beach.title} meta={t.beach.meta}>{t.beach.body}</SectionCard>
+          </div>
+        </section>
+
+        <section className="eg-section" id="parking">
+          <div className="eg-section__head">
+            <div className="eg-eyebrow">{lang === "es" ? "Llegar" : "Getting here"}</div>
+            <h2 className="eg-h2">{lang === "es" ? "Parking y transporte" : "Parking & transit"}</h2>
+          </div>
+          <div className="eg-grid-2">
+            <SectionCard icon="car" accent="sand" title={t.parking.title} meta={t.parking.meta}>{t.parking.body}</SectionCard>
+            <SectionCard id="transporte" icon="bus" accent="teal" title={t.transit.title} meta={t.transit.meta}>{t.transit.body}</SectionCard>
+          </div>
+        </section>
+
+        <section className="eg-section" id="explore">
+          <div className="eg-section__head">
+            <div className="eg-eyebrow">{t.eatHead}</div>
+            <h2 className="eg-h2">{lang === "es" ? "Restaurantes cerca" : "Restaurants nearby"}</h2>
+          </div>
+          <div className="eg-recs">
+            <RecommendationItem icon="utensils" name="Metropol Restaurante" type={lang === "es" ? "Cocina caribeña" : "Caribbean kitchen"} tip={lang === "es" ? "Clásico local — pide el arroz con pollo." : "A local classic — order the arroz con pollo."} />
+          </div>
+
+          <div className="eg-section__head" style={{ marginTop: 24 }}>
+            <div className="eg-eyebrow">{t.exploreHead}</div>
+            <h2 className="eg-h2">{lang === "es" ? "Atracciones" : "Things to see"}</h2>
+          </div>
+          <div className="eg-recs">
+            <RecommendationItem icon="map-pin" name="Old San Juan" type={lang === "es" ? "Viejo San Juan" : "Historic district"} tip={lang === "es" ? "Usa Uber — son 20 minutos sin tráfico." : "Take an Uber — 20 minutes with no traffic."} />
+          </div>
+        </section>
+
+        <HostCard lang={lang} />
+        <EmergencyBlock lang={lang} />
+      </div>
+
+      <footer className="eg-footer">
+        <img src="../../assets/logo-encanto.png" alt="" />
+        <div>Encanto Beach Apartments · Carolina, Puerto Rico</div>
+      </footer>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("app")).render(<App />);
+</script>
+</body>
+</html>
